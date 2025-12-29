@@ -1,13 +1,14 @@
 import { Outlet, Navigate, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { LayoutGrid, FolderKanban, Users, Bell, Settings, LogOut, Menu, X } from 'lucide-react';
+import { LayoutGrid, FolderKanban, Users, Bell, Settings, LogOut, Menu, X, ListTodo } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { useNotifications } from '@/hooks/useNotifications';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { to: '/', icon: LayoutGrid, label: 'Dashboard' },
+  { to: '/dashboard', icon: LayoutGrid, label: 'Dashboard' },
+  { to: '/', icon: ListTodo, label: 'Tasks', end: true },
   { to: '/projects', icon: FolderKanban, label: 'Projects' },
   { to: '/clients', icon: Users, label: 'Clients' },
 ];
@@ -68,10 +69,11 @@ export default function AppLayout() {
 
           {/* Navigation */}
           <nav className="flex-1 p-4 space-y-1">
-            {navItems.map(({ to, icon: Icon, label }) => (
+            {navItems.map(({ to, icon: Icon, label, end }) => (
               <NavLink
                 key={to}
                 to={to}
+                end={end}
                 onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) => cn(
                   "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
