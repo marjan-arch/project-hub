@@ -13,10 +13,11 @@ export interface Attachment {
   created_at: string;
 }
 
-export function useAttachments(taskId: string) {
+export function useAttachments(taskId: string | undefined) {
   return useQuery({
     queryKey: ['attachments', taskId],
     queryFn: async () => {
+      if (!taskId) return [];
       const { data, error } = await supabase
         .from('attachments')
         .select('*')
@@ -26,6 +27,7 @@ export function useAttachments(taskId: string) {
       if (error) throw error;
       return data as Attachment[];
     },
+    enabled: !!taskId,
   });
 }
 

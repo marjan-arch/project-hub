@@ -88,7 +88,7 @@ export default function Dashboard() {
                 return (
                   <Link
                     key={task.id}
-                    to={`/?task=${task.id}`}
+                    to={`/`}
                     className="flex items-center gap-3 p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-colors"
                   >
                     <config.icon className={cn("w-4 h-4", config.color)} />
@@ -124,7 +124,7 @@ export default function Dashboard() {
               overdueTasks.slice(0, 5).map(task => (
                 <Link
                   key={task.id}
-                  to={`/?task=${task.id}`}
+                  to={`/`}
                   className="flex items-center gap-3 p-3 rounded-lg bg-destructive/10 hover:bg-destructive/15 transition-colors"
                 >
                   <AlertTriangle className="w-4 h-4 text-destructive" />
