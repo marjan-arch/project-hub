@@ -7,7 +7,6 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import AppLayout from "@/components/layout/AppLayout";
 import AuthPage from "@/pages/AuthPage";
 import Dashboard from "@/pages/Dashboard";
-import Index from "@/pages/Index";
 import ProjectsPage from "@/pages/ProjectsPage";
 import ClientsPage from "@/pages/ClientsPage";
 import NotificationsPage from "@/pages/NotificationsPage";
@@ -26,8 +25,7 @@ const App = () => (
           <Routes>
             <Route path="/auth" element={<AuthPage />} />
             <Route element={<AppLayout />}>
-              <Route path="/" element={<Index />} />
-              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/" element={<Dashboard />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/clients" element={<ClientsPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
